@@ -1,7 +1,7 @@
 // The set of command names the protocol declares, read out of the TypeScript
 // source at test time.
 //
-// `CommandName` / `CommandArgs` are types — they vanish at runtime, so there is
+// `CommandName` / `CommandArgs` are types - they vanish at runtime, so there is
 // nothing to import. Parsing the `CommandArgs` interface instead of hand-copying
 // the list means adding a command to the protocol without adding an SDK method
 // (or a test) fails the coverage check rather than passing unnoticed.

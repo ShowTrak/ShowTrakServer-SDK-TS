@@ -1,14 +1,14 @@
-// mDNS/Bonjour discovery — the shapes and the parsing, not the browsing.
+// mDNS/Bonjour discovery - the shapes and the parsing, not the browsing.
 //
 // The SDK deliberately does NOT browse for services itself. There is no portable
 // mDNS implementation across Node, React Native and the browser, so every host
 // brings its own (`bonjour-service` on Node, `react-native-zeroconf` on mobile).
-// What the SDK owns is the part that would otherwise be reimplemented — and
-// subtly differently — by each of them: the service name, the TXT keys, and the
+// What the SDK owns is the part that would otherwise be reimplemented - and
+// subtly differently - by each of them: the service name, the TXT keys, and the
 // rules for reading them.
 //
 // Everything published in TXT is ADVISORY. mDNS is unauthenticated and trivially
-// spoofed on a hostile network, so these values may only shape a UI — "this one
+// spoofed on a hostile network, so these values may only shape a UI - "this one
 // will ask for a PIN", "that one will refuse you". The server re-reads all of it
 // at the handshake and remains the sole authority.
 
@@ -23,8 +23,8 @@ export const SERVICE_SUBTYPE = 'showtrakv3server';
  *
  * `identity` is the stable primary key, NOT the host. The server mints it once
  * per install and it survives restarts and address changes; a DHCP lease does
- * not. Anything that remembers a server between sessions — a connection history,
- * a stored device token — must key on this or it will lose track of a server
+ * not. Anything that remembers a server between sessions - a connection history,
+ * a stored device token - must key on this or it will lose track of a server
  * that merely moved.
  */
 export interface DiscoveredServer {
@@ -83,7 +83,7 @@ const SERVICE_NAME_SUFFIX = / - ShowTrak Server V\d+$/i;
  * A row that cannot be acted on is worse than no row.
  *
  * Flags default to TRUE for an older server that publishes none of them. The
- * alternative — defaulting to "SDK disabled" — would grey out every server
+ * alternative - defaulting to "SDK disabled" - would grey out every server
  * running a build older than the one that added these keys.
  */
 export function ParseServiceTxt(

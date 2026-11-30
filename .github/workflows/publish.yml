@@ -4,7 +4,7 @@ name: Publish
 # page links back to the exact repo, commit and workflow run that produced the
 # tarball.
 #
-# Authentication uses npm trusted publishing (OIDC) — there is no NPM_TOKEN.
+# Authentication uses npm trusted publishing (OIDC) - there is no NPM_TOKEN.
 # This requires a one-time setup on npmjs.com: package settings -> Trusted
 # Publisher -> GitHub Actions, pointing at this repo and this workflow file.
 
@@ -20,7 +20,7 @@ jobs:
     # Must match the environment configured on the npm trusted publisher on
     # npmjs.com. Removing this breaks OIDC auth: npm checks the environment
     # claim, and the token only carries one if the job declares it. Editors
-    # sometimes flag this line as an unknown environment — that is a false
+    # sometimes flag this line as an unknown environment - that is a false
     # positive; the environment exists on the repo.
     environment: release
     permissions:

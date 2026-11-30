@@ -123,7 +123,7 @@ const COMMANDS = [
   ['retryFailedExecutions', [], 'executions.retryFailed', {}],
   ['clearSettledExecutions', [], 'executions.clearSettled', {}],
 
-  // Identify — the one command safe in SHOW mode, because it mutates nothing.
+  // Identify - the one command safe in SHOW mode, because it mutates nothing.
   ['identify', ['foh'], 'identify.client', { slug: 'foh' }],
   ['stopIdentify', ['foh'], 'identify.stop', { slug: 'foh' }],
 

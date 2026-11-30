@@ -1,10 +1,10 @@
-// Pairing — exchanging a workspace PIN (or a scanned code, or nothing) for a
+// Pairing - exchanging a workspace PIN (or a scanned code, or nothing) for a
 // long-lived device token.
 //
 // Pairing is a one-shot handshake, not a session: it opens a socket, collects
 // the token the server emits on connection, and closes. The caller then connects
 // normally with that token. Keeping the two apart means a paired client is
-// indistinguishable from one that was paired weeks ago — there is no "just
+// indistinguishable from one that was paired weeks ago - there is no "just
 // paired" state for the rest of the SDK to special-case.
 //
 // The plaintext token exists exactly once, in the `paired` event. The server
@@ -68,7 +68,7 @@ export type PairResult = PairSuccess | PairFailure;
 
 // Map a handshake error message onto a code the app can branch on. The server
 // sends prose (it is also read by humans in logs), so this is pattern matching
-// by necessity — hence the deliberate `failed` fallback rather than a guess.
+// by necessity - hence the deliberate `failed` fallback rather than a guess.
 export function ClassifyPairError(message: string): PairErrorCode {
   const Text = String(message || '').toLowerCase();
   if (Text.includes('device revoked')) return 'token_revoked';
@@ -79,7 +79,7 @@ export function ClassifyPairError(message: string): PairErrorCode {
   if (Text.includes('too many failed attempts')) return 'rate_limited';
   if (Text.includes('unauthorized')) return 'invalid_pin';
   // Socket.IO reports a refused or unroutable host through its transport layer,
-  // and the wording depends on which transport got there first — websocket on a
+  // and the wording depends on which transport got there first - websocket on a
   // LAN, polling behind a proxy. All of them mean the same thing to the operator:
   // nothing is listening at that address.
   const Unreachable = [

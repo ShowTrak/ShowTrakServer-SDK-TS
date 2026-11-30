@@ -48,7 +48,7 @@ test('ScriptColourHex resolves valid indices', () => {
 
 test('ScriptColourHex falls back to light grey for unusable input', () => {
   const fallback = COLOUR_PALETTE[6].hex;
-  // null / '' / false must NOT coerce to index 0 — an unset colour has to read
+  // null / '' / false must NOT coerce to index 0 - an unset colour has to read
   // as grey, not red, and has to agree with the server's SCRIPT_COLOURS lookup.
   for (const bad of [-1, 8, 99, 1.5, null, undefined, {}, [], '', '   ', false, 'nope', NaN]) {
     assert.equal(ScriptColourHex(bad), fallback, `expected fallback for ${JSON.stringify(bad)}`);

@@ -49,7 +49,7 @@ await client.runScriptOnClient('stage-left', 'reboot');
 await client.enterShowMode();
 ```
 
-Everything is targeted by **slug** — clients, groups and tags by their slug,
+Everything is targeted by **slug** - clients, groups and tags by their slug,
 scripts and events by theirs. Slugs are stable, human-readable identifiers you
 can hardcode in an integration; UUIDs are never part of this API.
 
@@ -59,7 +59,7 @@ can hardcode in an integration; UUIDs are never part of this API.
 client.connect({
   host: '192.168.1.50',
   port: 3000, // optional, defaults to 3000
-  apiKey: 'xxxx', // required — the server refuses unauthenticated connections
+  apiKey: 'xxxx', // required - the server refuses unauthenticated connections
   reconnect: true, // optional, defaults to true
 });
 
@@ -81,13 +81,13 @@ off(); // stop listening
 
 | Event                     | Payload                       | Fires when                                |
 | ------------------------- | ----------------------------- | ----------------------------------------- |
-| `connect`                 | —                             | The session is established                |
+| `connect`                 | -                             | The session is established                |
 | `disconnect`              | `reason`                      | The session drops                         |
 | `error`                   | `message`                     | Auth or transport fails                   |
 | `stateChanged`            | `state`                       | Connection state transitions              |
-| `clientsChanged`          | —                             | Any client's state changes                |
-| `tagsChanged`             | —                             | Tags are added/removed/edited             |
-| `scriptsChanged`          | —                             | The script list changes                   |
+| `clientsChanged`          | -                             | Any client's state changes                |
+| `tagsChanged`             | -                             | Tags are added/removed/edited             |
+| `scriptsChanged`          | -                             | The script list changes                   |
 | `modeChanged`             | `mode`                        | The server enters SHOW/EDIT               |
 | `alertsChanged`           | `enabled`                     | Alerts are toggled                        |
 | `scriptExecutionsChanged` | `executions`                  | A script or event starts, moves on, ends  |
@@ -116,7 +116,7 @@ one slug namespace: real clients, monitoring targets (`monitor:<id>`), dummy
 clients (`dummy:<uuid>`) and FreeKiosk terminals (`kiosk:<uuid>`). They are
 addressed by slug regardless of kind, and all of them feed `getAllClients()`,
 which is what the group, tag and workspace aggregates read. `ClientView.Type`
-tells them apart, and is deliberately an open union — a server newer than this
+tells them apart, and is deliberately an open union - a server newer than this
 SDK may push a type it does not name.
 
 ```ts
@@ -220,7 +220,7 @@ import {
 ```
 
 `COLOUR_PALETTE` is the 8-colour palette scripts and tags index into, and the
-status helpers resolve the same colours the ShowTrak UI paints — so an
+status helpers resolve the same colours the ShowTrak UI paints - so an
 integration can match the server's appearance exactly.
 
 `FREEKIOSK_COMMANDS` lists the FreeKiosk commands the server accepts, with the

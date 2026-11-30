@@ -1,7 +1,7 @@
 // The telemetry a client tile is built from.
 //
-// These fields were always on the `/sdk` wire — the server has serialised them
-// since long before this SDK existed — but `ClientView` did not declare them, so
+// These fields were always on the `/sdk` wire - the server has serialised them
+// since long before this SDK existed - but `ClientView` did not declare them, so
 // nothing could consume them without casting. Declaring them is additive; what
 // is worth testing is that they survive the cache round trip intact, and that
 // the two shapes most likely to be mishandled do not quietly break a UI:
@@ -11,7 +11,7 @@
 //   the kind of failure that ships.
 //
 //   Every field is optional. Monitors, dummies and FreeKiosk terminals carry
-//   none of them, and neither does an older server — so a consumer must be able
+//   none of them, and neither does an older server - so a consumer must be able
 //   to tell "absent" from "zero".
 
 import test from 'node:test';
@@ -53,7 +53,7 @@ test('tile telemetry survives the cache round trip', async (t) => {
 
 test('RAM usage arrives as a string, and stays one', async (t) => {
   // Pinned because a consumer that assumes a number gets NaN, and a NaN width
-  // renders as an empty bar — a tile that looks like idle hardware rather than
+  // renders as an empty bar - a tile that looks like idle hardware rather than
   // a bug. If the server ever starts sending a number this should fail loudly.
   const { server, client } = await startConnected(t);
   await seed(server, client, [makeClient({ Slug: 'foh', Vitals: VITALS })]);
@@ -97,7 +97,7 @@ test('an entity with no telemetry reports absent, not zero', async (t) => {
 
 test('an updated client replaces its telemetry rather than merging it', async (t) => {
   // A client that goes offline stops sending vitals. Merging would leave the
-  // last-known CPU figure on screen next to an "Offline" label — stale numbers
+  // last-known CPU figure on screen next to an "Offline" label - stale numbers
   // presented as live ones.
   const { server, client } = await startConnected(t);
   await seed(server, client, [makeClient({ Slug: 'foh', Vitals: VITALS, Online: true })]);
@@ -155,7 +155,7 @@ test('a workspace tag covers everything', async (t) => {
 });
 
 test('an unknown tag yields no members rather than throwing', async (t) => {
-  // A filter can outlive the tag it names — a tag deleted at the desk while the
+  // A filter can outlive the tag it names - a tag deleted at the desk while the
   // phone is showing it. Degrading to "nothing matches" beats crashing a render.
   const { client } = await startConnected(t);
   assert.deepEqual(client.getTagMembers('deleted'), []);

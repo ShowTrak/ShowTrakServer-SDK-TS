@@ -54,7 +54,7 @@ test('a complete record parses into every field', () => {
 
 test('a numeric address is preferred over the .local hostname', () => {
   // mDNS name resolution is an extra failure point on exactly the networks where
-  // discovery is already marginal — and the address is right there in the record.
+  // discovery is already marginal - and the address is right there in the record.
   const Server = ParseServiceTxt(record({ addresses: ['fe80::1', '10.0.0.5'] }));
   assert.equal(Server.host, '10.0.0.5');
 });
@@ -85,7 +85,7 @@ test('null and undefined records are handled', () => {
 
 test('an older server publishing no flags is treated as usable', () => {
   // Defaulting these to false would grey out every server running a build older
-  // than the one that added the keys — i.e. punish the user for the server being
+  // than the one that added the keys - i.e. punish the user for the server being
   // behind, on the one screen where they most need to see it.
   const Server = ParseServiceTxt({
     name: 'OLD-PC - ShowTrak Server V3',

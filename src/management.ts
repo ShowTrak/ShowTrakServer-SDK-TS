@@ -1,4 +1,4 @@
-// The management surface — reads and mutations that go through the server's
+// The management surface - reads and mutations that go through the server's
 // `rpc` bridge rather than its command dispatcher.
 //
 // Two different things travel over one socket, and the split is not arbitrary:
@@ -9,7 +9,7 @@
 //
 //   RPC is the workspace itself. Renaming a client, creating a group, editing an
 //   alert rule. It reaches the same IPC handlers the ShowTrak desktop app calls,
-//   so there is exactly one implementation of every mutation — and it is
+//   so there is exactly one implementation of every mutation - and it is
 //   available to PAIRED DEVICES ONLY, behind EDIT mode and a per-category
 //   permission.
 //
@@ -21,7 +21,7 @@
  *
  * Not all of them: the history readers return their array directly, and
  * `GetClient` returns the client or null. The typed wrappers below say which is
- * which, because guessing wrong is silent — destructuring an array as a tuple
+ * which, because guessing wrong is silent - destructuring an array as a tuple
  * hands you the first sample as an "error" and the second as the data.
  */
 export type ResultTuple<T = unknown> = [string | null, T | null];
@@ -39,7 +39,7 @@ export interface HistorySample {
   latencyMs: number | null;
 }
 
-/** A named series — one running application, USB device, or display. */
+/** A named series - one running application, USB device, or display. */
 export interface NamedHistorySeries {
   Key: string;
   Name: string;
@@ -70,7 +70,7 @@ export type RpcResult<T> = RpcSuccess<T> | RpcFailure;
 /**
  * What this session may mutate right now.
  *
- * A UI affordance, never a security boundary — the server re-authorises every
+ * A UI affordance, never a security boundary - the server re-authorises every
  * single call regardless of what this says. Its purpose is to let an app hide a
  * control it cannot use instead of offering it and failing, which is the
  * difference between a considered interface and one that punishes you for
@@ -103,7 +103,7 @@ export interface Capabilities {
 
 /** Channels grouped the way the server's capability model groups them. */
 export const RPC_CHANNELS = {
-  // Reads — allowed for any authenticated session, no mode or permission gate.
+  // Reads - allowed for any authenticated session, no mode or permission gate.
   GetClient: 'GetClient',
   GetClientHistory: 'GetClientHistory',
   GetClientApplicationHistory: 'GetClientApplicationHistory',
@@ -136,7 +136,7 @@ export const RPC_CHANNELS = {
   GetFreeKioskCameraList: 'FreeKiosk:GetCameraList',
   GetAuditLog: 'AuditLog:Get',
 
-  // Monitoring actions — device controls a check type declares. Allowed in SHOW
+  // Monitoring actions - device controls a check type declares. Allowed in SHOW
   // mode: running the show is what they are for. Gated by their own permission.
   RunMonitoringAction: 'RunMonitoringAction',
 
@@ -179,7 +179,7 @@ export const RPC_CHANNELS = {
   GetExecutionOutput: 'Scripts:GetExecutionOutput',
   ClearSettledExecutions: 'Scripts:ClearSettledExecutions',
 
-  // Identify — safe in SHOW mode; it draws an overlay and mutates nothing.
+  // Identify - safe in SHOW mode; it draws an overlay and mutates nothing.
   IdentifyClient: 'IdentifyClient',
   StopIdentifyingClient: 'StopIdentifyingClient',
 } as const;

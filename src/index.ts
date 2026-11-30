@@ -1,4 +1,4 @@
-// ShowTrak Server TypeScript SDK — public surface.
+// ShowTrak Server TypeScript SDK - public surface.
 //
 // Standalone package published to npm as @showtrak/server-sdk. It carries the
 // shared constants, the control-API wire protocol types, and a high-level

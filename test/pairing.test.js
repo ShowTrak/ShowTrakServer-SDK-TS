@@ -107,7 +107,7 @@ test('an unreachable host resolves rather than hanging the pairing screen', asyn
 });
 
 test('pairing does not retry, so one fat-fingered PIN is not a lockout', async (t) => {
-  // The server throttles wrong PINs hard — it has to, the keyspace is 10,000.
+  // The server throttles wrong PINs hard - it has to, the keyspace is 10,000.
   // A socket that reconnects on failure would burn several attempts per tap.
   const Server = await server(t, { pin: '4321' });
   await ShowTrakControlClient.pair({ host: Server.host, port: Server.port, pin: '0000' });
@@ -132,7 +132,7 @@ test('every server refusal maps to a code the app can branch on', () => {
 });
 
 test('an unrecognised refusal falls back rather than guessing a remedy', () => {
-  // Guessing here would send the operator to the wrong screen — worse than
+  // Guessing here would send the operator to the wrong screen - worse than
   // admitting the failure is unknown.
   assert.equal(ClassifyPairError('something nobody predicted'), 'failed');
   assert.equal(ClassifyPairError(''), 'failed');
@@ -258,7 +258,7 @@ test('a mode change re-emits capabilities so a UI can re-render', async (t) => {
 
 test('probing distinguishes a refused permission from a handler that simply failed', async (t) => {
   // The probe calls each category with an id that cannot exist. A handler error
-  // proves the permission IS granted — it got far enough to fail. Only an
+  // proves the permission IS granted - it got far enough to fail. Only an
   // authorisation refusal means "not permitted", and conflating the two would
   // hide every control the moment the workspace was empty.
   const { server: Server, client } = await startConnectedDevice(t, {

@@ -2,7 +2,7 @@
 //
 // This file is the single place integrations read shared values from (ports,
 // colours, status colours, the control namespace). It is a deliberate, hand-
-// maintained MIRROR of the server's authoritative values — the SDK is a
+// maintained MIRROR of the server's authoritative values - the SDK is a
 // standalone package that the server does not consume, so when a value changes
 // on the server (src/Modules/Config/constants.ts, ScriptManager/schema.ts,
 // UI/css/parts/01-base.css) it must be updated here too. See README.
@@ -47,7 +47,7 @@ export const DEFAULT_COLOUR_INDEX = 7;
 export function ScriptColourHex(index: unknown): string {
   // Only genuine numbers and numeric strings may index the palette. Number()
   // maps null, '' and false to 0, which would paint an *unset* colour red
-  // instead of falling back to grey — and would disagree with the server's
+  // instead of falling back to grey - and would disagree with the server's
   // SCRIPT_COLOURS[Index] lookup, where those all miss. Reject them up front.
   const indexable = typeof index === 'number' || (typeof index === 'string' && index.trim() !== '');
   const i = indexable ? Number(index) : Number.NaN;
@@ -69,7 +69,7 @@ export const CLIENT_STATUSES: readonly ClientStatus[] = [
 ] as const;
 
 /**
- * Tile background colours per status, as rgba() strings — the exact values the
+ * Tile background colours per status, as rgba() strings - the exact values the
  * server UI paints client tiles with (--status-* custom properties).
  */
 export const STATUS_COLOURS: Record<ClientStatus, string> = {
@@ -81,7 +81,7 @@ export const STATUS_COLOURS: Record<ClientStatus, string> = {
 
 /**
  * Opaque RGB for each status, as [r, g, b]. Integrations that need a solid
- * colour (e.g. a Companion button background, which has no alpha) use these —
+ * colour (e.g. a Companion button background, which has no alpha) use these -
  * the alpha-blended STATUS_COLOURS above assume a dark UI behind them, so these
  * are pre-flattened against the ShowTrak near-black tile background.
  */

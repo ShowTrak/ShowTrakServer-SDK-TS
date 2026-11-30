@@ -1,7 +1,7 @@
 # Contributing
 
 Maintainer notes for the ShowTrak Server SDK. Consumer-facing documentation
-lives in [README.md](./README.md) — keep it that way, since npm publishes the
+lives in [README.md](./README.md) - keep it that way, since npm publishes the
 README as this package's public page.
 
 ## Keeping constants in sync
@@ -25,8 +25,8 @@ npm test          # build, then run the whole suite
 npm run test:watch
 ```
 
-Tests use the built-in Node test runner (`node --test`) — no framework
-dependency — matching the ShowTrak Server's own suite. `pretest` compiles
+Tests use the built-in Node test runner (`node --test`) - no framework
+dependency - matching the ShowTrak Server's own suite. `pretest` compiles
 first, so tests exercise the **built** `dist/` output that consumers actually
 import, not the TypeScript source.
 
@@ -43,7 +43,7 @@ import, not the TypeScript source.
 
 Connection-level tests run against a **real Socket.IO server** on an ephemeral
 port ([`test/helpers/fake-server.js`](./test/helpers/fake-server.js)) that
-mirrors the server's `/sdk` namespace contract — API-key middleware, the
+mirrors the server's `/sdk` namespace contract - API-key middleware, the
 `command` event's ack, and push emission. That means the transport path is
 genuinely exercised rather than mocked away.
 
@@ -59,7 +59,7 @@ Two drift guards are worth knowing about:
 ## Releasing
 
 The SDK is distributed through npm as `@showtrak/server-sdk`. There is no
-vendoring or copy-deploy step — consumers install it like any other dependency.
+vendoring or copy-deploy step - consumers install it like any other dependency.
 
 Releases are automated: pushing a `v*` tag triggers
 [`.github/workflows/publish.yml`](./.github/workflows/publish.yml), which tests,
@@ -67,21 +67,21 @@ publishes to npm with build provenance, and then creates the matching GitHub
 release with notes generated from the commits since the previous tag.
 
 ```bash
-npm version patch   # or minor / major — commits and tags
+npm version patch   # or minor / major - commits and tags
 git push --follow-tags
 ```
 
 The workflow refuses to publish if the tag disagrees with `package.json`, so a
 mistagged release fails loudly instead of shipping under the wrong number.
 
-Authentication uses npm **trusted publishing** (OIDC) — there is no `NPM_TOKEN`
+Authentication uses npm **trusted publishing** (OIDC) - there is no `NPM_TOKEN`
 secret. It is configured once on npmjs.com under the package's Trusted Publisher
 settings, pointing at this repo, `publish.yml`, and the `release` environment.
 
 ### Publishing by hand
 
 Only needed if Actions is unavailable. Publishing requires 2FA, and npm prints a
-browser URL to confirm with a passkey — run it **interactively**, because the CLI
+browser URL to confirm with a passkey - run it **interactively**, because the CLI
 redacts that URL when its output is piped or captured, leaving nothing to click.
 
 ```bash

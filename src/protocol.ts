@@ -1,6 +1,6 @@
 // Wire contract for the ShowTrak Server WebSocket control API (`/sdk` namespace).
 //
-// Standalone mirror of the relevant server shapes — kept intentionally small
+// Standalone mirror of the relevant server shapes - kept intentionally small
 // (only the fields integrations consume) so it does not track every internal
 // field the server serializes. See constants.ts for the sync note.
 
@@ -38,7 +38,7 @@ export interface IntegratedAction {
 /**
  * Public projection of a client. Monitoring targets, dummy clients and FreeKiosk
  * terminals are surfaced through the same shape (distinguished by `Type`) so
- * integrations treat them all uniformly — they appear in the client list, carry
+ * integrations treat them all uniformly - they appear in the client list, carry
  * status + label, and are addressable by slug. For those, `UUID` is a synthetic
  * scoped id (`monitor:<id>`, `dummy:<uuid>`, `kiosk:<uuid>`) and the telemetry
  * fields are empty.
@@ -84,7 +84,7 @@ export interface ClientView {
   /**
    * Live CPU / RAM / uptime, present only while a client is online.
    *
-   * `Ram.UsagePercentage` is a STRING — the client sends it through
+   * `Ram.UsagePercentage` is a STRING - the client sends it through
    * `Number#toFixed(2)`. Reading it as a number without coercing is the trap
    * here, and it fails silently by rendering an empty bar rather than throwing.
    */
@@ -128,7 +128,7 @@ export interface Vitals {
   Ram: {
     Total: number;
     Used: number;
-    /** Transmitted as a string via `toFixed(2)` — coerce before comparing. */
+    /** Transmitted as a string via `toFixed(2)` - coerce before comparing. */
     UsagePercentage: string;
   };
   Uptime: { Formatted: string };
@@ -150,7 +150,7 @@ export interface MacAddressView {
  *
  * Devices that report no serial number are guarded by name and quantity
  * instead, which is why `ConnectedCount`/`Quantity`/`Shortfall` exist alongside
- * the per-serial `IsConnected` — a keyboard hub that returns four of an expected
+ * the per-serial `IsConnected` - a keyboard hub that returns four of an expected
  * five is neither present nor absent, and only the counts can say so.
  */
 export interface UsbDeviceView {
@@ -217,7 +217,7 @@ export interface DisplayView {
  *
  * Lower-case field names: the agent passes Node's `os.networkInterfaces()`
  * entries through almost verbatim, and `family` is a string on older Node and
- * the number 4/6 on newer — compare loosely.
+ * the number 4/6 on newer - compare loosely.
  */
 export interface NetworkAddressView {
   family: string | number;
@@ -276,7 +276,7 @@ export interface RunningApplicationsView {
  * The full server-side client record, as `GetClient` answers it.
  *
  * A superset of ClientView: the same identity and status fields plus the
- * inventory the desktop's Client Info panel reads — every MAC, the USB devices,
+ * inventory the desktop's Client Info panel reads - every MAC, the USB devices,
  * the displays, the network interfaces and the running applications.
  *
  * The index signature stays. This is the desktop's own object and it carries
@@ -385,7 +385,7 @@ export const VIEW_MODES: readonly ViewMode[] = ['grid', 'compact', 'list'] as co
  * Note there is no separate "running" state: a queued execution and a running
  * one are BOTH `Pending`, and only `StatusText` distinguishes them (it reads
  * "Queued" while a client works through its backlog). That is the server's
- * model, not a simplification here — do not infer running-ness from the status.
+ * model, not a simplification here - do not infer running-ness from the status.
  */
 export type ScriptExecutionStatus = 'Pending' | 'Failed' | 'Completed';
 
@@ -397,7 +397,7 @@ export type ScriptExecutionStatus = 'Pending' | 'Failed' | 'Completed';
  * rather than only what starts after it connected.
  *
  * `Internal` marks executions the server raised for itself rather than for an
- * operator — script deployment, integrated actions. The desktop hides some of
+ * operator - script deployment, integrated actions. The desktop hides some of
  * these, and anything mirroring its execution panel should decide deliberately
  * rather than showing housekeeping as though someone asked for it.
  */
@@ -514,12 +514,12 @@ export type CommandName =
   // The execution panel: retry what failed, clear what finished. Server 3.34+.
   | 'executions.retryFailed'
   | 'executions.clearSettled'
-  // Identify — flashes an overlay on the client's own screen. Mutates nothing
+  // Identify - flashes an overlay on the client's own screen. Mutates nothing
   // and is deliberately available in SHOW mode: it exists for the operator
   // standing at a rack working out which machine is which.
   | 'identify.client'
   | 'identify.stop'
-  // Modals (desktop app only — the web UI ignores these)
+  // Modals (desktop app only - the web UI ignores these)
   | 'modal.openClient'
   | 'modal.closeAll'
   // Misc

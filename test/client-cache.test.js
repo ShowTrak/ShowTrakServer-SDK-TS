@@ -129,14 +129,14 @@ test('tags and scripts are cached and keyed correctly', async (t) => {
   const tagsChanged = waitForEvent(client, 'tagsChanged');
   server.push('SetTagList', [
     { TagID: 1, Slug: 'projectors', Colour: 4 },
-    { TagID: 2, Slug: null }, // no slug — unaddressable, must be skipped
+    { TagID: 2, Slug: null }, // no slug - unaddressable, must be skipped
   ]);
   await tagsChanged;
 
   const scriptsChanged = waitForEvent(client, 'scriptsChanged');
   server.push('SetScriptList', [
     { ID: 'reboot', Name: 'Reboot' },
-    { ID: '', Name: 'Unusable' }, // no ID — must be skipped
+    { ID: '', Name: 'Unusable' }, // no ID - must be skipped
   ]);
   await scriptsChanged;
 

@@ -45,7 +45,7 @@ function Pass(detail = '') {
 
 function Fail(detail) {
   Failures += 1;
-  console.log(`FAILED — ${detail}`);
+  console.log(`FAILED - ${detail}`);
 }
 
 function Wait(ms) {
@@ -68,7 +68,7 @@ if (!DeviceToken) {
     platform: 'ios',
   });
   if (!Result.ok) {
-    Fail(`${Result.code} — ${Result.detail}`);
+    Fail(`${Result.code} - ${Result.detail}`);
     console.log(
       '\nNothing else can run without a token. Common causes:\n' +
         '  invalid_pin       the workspace PIN is set and --pin was wrong or missing\n' +
@@ -103,7 +103,7 @@ const Connected = await new Promise((resolve) => {
 
 if (!Connected.ok) {
   Fail(Connected.detail);
-  console.log('\nThe token was issued but refused on reconnect — that is the bug worth chasing.\n');
+  console.log('\nThe token was issued but refused on reconnect - that is the bug worth chasing.\n');
   process.exit(1);
 }
 Pass();
@@ -120,7 +120,7 @@ Pass(`${Clients.length} entities, mode ${client.getMode()}`);
 if (Clients.length) {
   const Sample = Clients[0];
   console.log(
-    `      e.g. ${client.getClientLabel(Sample.Slug)} — ${client.getClientStatus(Sample.Slug)}`
+    `      e.g. ${client.getClientLabel(Sample.Slug)} - ${client.getClientStatus(Sample.Slug)}`
   );
 }
 
@@ -129,7 +129,7 @@ if (Clients.length) {
 Step('reaching the management bridge');
 const Read = await client.rpc(RPC_CHANNELS.GetAllGroups, []);
 if (Read.ok) Pass('reads allowed');
-else Fail(`reads refused (${Read.code}) — a device session should always be able to read`);
+else Fail(`reads refused (${Read.code}) - a device session should always be able to read`);
 
 Step('capability probe');
 const Caps = await client.refreshCapabilities();
@@ -139,7 +139,7 @@ Pass(
 );
 if (!Caps.editMode) {
   console.log(
-    '      (server is in SHOW mode, so every management category reads false — expected)'
+    '      (server is in SHOW mode, so every management category reads false - expected)'
   );
 }
 

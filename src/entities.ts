@@ -1,4 +1,4 @@
-// The full views behind each entity's screen — what the desktop's view modal
+// The full views behind each entity's screen - what the desktop's view modal
 // reads for a monitoring target, a dummy client, a FreeKiosk terminal, and the
 // audit log every kind of entity has a slice of.
 //

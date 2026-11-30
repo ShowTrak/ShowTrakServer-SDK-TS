@@ -1,4 +1,4 @@
-// ShowTrakControlClient — the high-level, typed entry point every integration
+// ShowTrakControlClient - the high-level, typed entry point every integration
 // uses to control a ShowTrak Server instance in real time and read live status.
 //
 // Transport is Socket.IO (the `/sdk` namespace). The client keeps local caches
@@ -109,7 +109,7 @@ interface Events {
   disconnect: [reason: string];
   /**
    * This device's pairing was revoked at the desk. The stored token is now
-   * worthless — drop it and send the operator back to pairing rather than
+   * worthless - drop it and send the operator back to pairing rather than
    * reconnecting, which will only be refused again.
    */
   revoked: [];
@@ -126,7 +126,7 @@ interface Events {
    * on every update, a few times a second.
    */
   liveLevels: [snapshot: MonitorLiveLevelsSnapshot];
-  /** The live script-execution list changed — one started, moved on, or ended. */
+  /** The live script-execution list changed - one started, moved on, or ended. */
   scriptExecutionsChanged: [executions: ScriptExecutionView[]];
   notify: [message: string, type: string, duration: number];
   /** An alert rule raised a ShowTrak alert. Every session, integrations included. */
@@ -147,7 +147,7 @@ interface Events {
   auditLogAppended: [entry: unknown];
   /** The public display settings changed. See getPublicSettings. */
   settingsChanged: [settings: PublicSetting[]];
-  /** Devices waiting to be adopted changed — one appeared, left, or started identifying. */
+  /** Devices waiting to be adopted changed - one appeared, left, or started identifying. */
   pendingAdoptionChanged: [devices: PendingAdoptionView[]];
 }
 
@@ -163,7 +163,7 @@ export function DeriveClientStatus(client: ClientView): ClientStatus {
   return 'ONLINE';
 }
 
-/** Human label for a client — Nickname, falling back to Hostname, then slug. */
+/** Human label for a client - Nickname, falling back to Hostname, then slug. */
 export function ClientLabel(client: ClientView): string {
   return (
     (client.Nickname && client.Nickname.trim()) ||
@@ -178,8 +178,8 @@ export function ClientLabel(client: ClientView): string {
  *
  * Real clients are deliberately absent: they carry telemetry, are indexed by
  * UUID as well as slug, and share their list event with the group list. Every
- * OTHER entity the server projects into a ClientView — monitoring targets, dummy
- * clients, FreeKiosk terminals — is a slug-keyed snapshot delivered as a
+ * OTHER entity the server projects into a ClientView - monitoring targets, dummy
+ * clients, FreeKiosk terminals - is a slug-keyed snapshot delivered as a
  * full-list event plus a single-entity update event, and nothing else about them
  * differs. So a new entity type is A ROW HERE, not a fourth copy of twenty
  * near-identical lines.
@@ -189,7 +189,7 @@ export function ClientLabel(client: ClientView): string {
  * `monitor:<id>` for monitoring targets, but a BARE uuid for dummies and
  * FreeKiosk terminals. The pushed ClientView always carries the prefixed form,
  * so matching a scope entry means knowing which of the two to compare. Getting
- * this wrong is invisible — the tag simply under-counts — which is exactly how
+ * this wrong is invisible - the tag simply under-counts - which is exactly how
  * it went unnoticed for dummies.
  */
 const AUXILIARY_ENTITIES = [
@@ -223,7 +223,7 @@ export type AuxiliaryEntityKind = (typeof AUXILIARY_ENTITIES)[number]['Kind'];
  * Every id a tag scope might have stored for this entity.
  *
  * Always includes the UUID as pushed. For an entity whose scope id is bare, the
- * de-prefixed form is added too — and ONLY for those, so a monitor's `monitor:8`
+ * de-prefixed form is added too - and ONLY for those, so a monitor's `monitor:8`
  * can never also match a scope entry that happens to read `8`.
  */
 function ScopeIdCandidates(uuid: string): string[] {
@@ -266,7 +266,7 @@ export function ScopeCoversClient(
     visited.add(tagID);
     const nested = tags.find((t) => Number(t.TagID) === tagID);
     // An unknown TagID (deleted tag still named by a stale scope) contributes
-    // no members — it must never widen the scope.
+    // no members - it must never widen the scope.
     if (!nested || !nested.Scope) continue;
     if (ScopeCoversClient(nested.Scope, client, tags, visited)) return true;
   }
@@ -297,8 +297,8 @@ export class ShowTrakControlClient {
   private tagsBySlug = new Map<string, TagView>();
   private scriptsById = new Map<string, ScriptView>();
   // Held as the server's own ordered list rather than a map. The order IS
-  // information — the manager appends, so each client is visibly working down
-  // its own queue — and re-keying it would throw that away.
+  // information - the manager appends, so each client is visibly working down
+  // its own queue - and re-keying it would throw that away.
   private scriptExecutions: ScriptExecutionView[] = [];
   private favourites: MonitoringActionFavouriteView[] = [];
   private alertRules: AlertRuleView[] = [];
@@ -437,7 +437,7 @@ export class ShowTrakControlClient {
   }
 
   /**
-   * Just one kind of entity — 'client' for real clients, or any auxiliary kind.
+   * Just one kind of entity - 'client' for real clients, or any auxiliary kind.
    *
    * Reads the pushed `Type` rather than the internal store, so a kind this SDK
    * build predates still answers correctly once it is listed in
@@ -470,7 +470,7 @@ export class ShowTrakControlClient {
 
   /**
    * Roll a set of clients up to one scope status. The scope is only "healthy"
-   * (ONLINE) when every member is up — a single degraded OR offline member drags
+   * (ONLINE) when every member is up - a single degraded OR offline member drags
    * the whole scope to DEGRADED. It reads OFFLINE only when the entire scope is
    * down, and IDLE only when the entire scope is idle (unassigned).
    */
@@ -502,7 +502,7 @@ export class ShowTrakControlClient {
    * Every entity a tag currently covers.
    *
    * Public because membership is not something a consumer can work out for
-   * itself without reimplementing the scope walk — including the nested-tag
+   * itself without reimplementing the scope walk - including the nested-tag
    * recursion, the cycle guard, and the prefixed-vs-bare id quirk that silently
    * under-counts dummies and FreeKiosk terminals. A second implementation of
    * that would disagree with this one eventually, and the disagreement would be
@@ -721,7 +721,7 @@ export class ShowTrakControlClient {
   clearSettledExecutions = (): Promise<CommandResult> =>
     this.command('executions.clearSettled', {});
 
-  // Modals — these drive the desktop app's window only; the web UI ignores them.
+  // Modals - these drive the desktop app's window only; the web UI ignores them.
   openClientModal = (slug: string): Promise<CommandResult> =>
     this.command('modal.openClient', { slug });
   closeAllModals = (): Promise<CommandResult> => this.command('modal.closeAll', {});
@@ -729,7 +729,7 @@ export class ShowTrakControlClient {
   // Misc
   saveShow = (): Promise<CommandResult> => this.command('show.save', {});
 
-  // Shutdown — closes the ShowTrak Server itself, not a client. The graceful
+  // Shutdown - closes the ShowTrak Server itself, not a client. The graceful
   // form can be halted by an unsaved-changes or show-mode prompt on the desktop;
   // the force form closes regardless. Gate these behind a confirmation.
   shutdownServer = (): Promise<CommandResult> => this.command('system.shutdown', {});
@@ -752,7 +752,7 @@ export class ShowTrakControlClient {
   /**
    * Call one of the server's shared IPC handlers.
    *
-   * Available to PAIRED DEVICES ONLY — an API-key session is refused by the
+   * Available to PAIRED DEVICES ONLY - an API-key session is refused by the
    * server, and short-circuited here so an integration gets a `forbidden`
    * without a pointless round trip.
    */
@@ -776,7 +776,7 @@ export class ShowTrakControlClient {
    * What this session may mutate right now.
    *
    * Cached from the last read and refreshed on mode changes, so a UI can call it
-   * per render without a round trip. It is a UI affordance only — the server
+   * per render without a round trip. It is a UI affordance only - the server
    * re-authorises every call regardless of what this reports.
    */
   getCapabilities(): Capabilities {
@@ -804,7 +804,7 @@ export class ShowTrakControlClient {
    * live behind settings channels, which are deliberately unreachable), so the
    * only honest way to know is to try. Identify is probed with a slug that cannot
    * exist: an allowed call comes back as a handler error about the missing
-   * client, a forbidden one never reaches the handler at all — which is exactly
+   * client, a forbidden one never reaches the handler at all - which is exactly
    * the distinction being probed for.
    */
   async refreshCapabilities(): Promise<Capabilities> {
@@ -863,13 +863,13 @@ export class ShowTrakControlClient {
     return this.getCapabilities();
   }
 
-  // Reads. Available to any session that may connect — no mode or permission
-  // gate — so these are the safe things for a UI to call on first paint.
+  // Reads. Available to any session that may connect - no mode or permission
+  // gate - so these are the safe things for a UI to call on first paint.
   //
   // The return shapes are NOT uniform, and the types below say so rather than
   // pretending otherwise: GetClient answers the client or null, while the
   // history readers answer their array directly. Typing a bare array as a
-  // [Err, Data] tuple fails silently — the first sample becomes the "error".
+  // [Err, Data] tuple fails silently - the first sample becomes the "error".
 
   /** The full server-side client record, with every field the desktop shows. */
   getClientDetail = (uuid: string) => this.rpc<ClientDetail | null>(RPC_CHANNELS.GetClient, [uuid]);
@@ -907,7 +907,7 @@ export class ShowTrakControlClient {
   getAllMonitoringTargets = () => this.rpc<ResultTuple>(RPC_CHANNELS.GetAllMonitoringTargets, []);
 
   // Entity views. Readers answer the value directly (null or [] when the id is
-  // unknown), not a [Err, Data] tuple. Ids are the bare ones — see EntityAddress.
+  // unknown), not a [Err, Data] tuple. Ids are the bare ones - see EntityAddress.
 
   /** A monitoring target with every check. */
   getMonitoringTarget = (targetId: number) =>
@@ -1027,7 +1027,7 @@ export class ShowTrakControlClient {
     this.rpc<ResultTuple>(RPC_CHANNELS.FreeKioskRunNow, [uuids]);
   getAllAlertRules = () => this.rpc<ResultTuple>(RPC_CHANNELS.GetAllAlertRules, []);
 
-  // Identify. Mutates nothing and is deliberately allowed in SHOW mode — it is
+  // Identify. Mutates nothing and is deliberately allowed in SHOW mode - it is
   // the reason to have a phone in your hand at a rack in the first place.
   identify = (slug: string): Promise<CommandResult> => this.command('identify.client', { slug });
   stopIdentify = (slug: string): Promise<CommandResult> => this.command('identify.stop', { slug });
@@ -1090,7 +1090,7 @@ export class ShowTrakControlClient {
     });
 
     // Every auxiliary entity kind, wired from one table. Each keeps its own map,
-    // so a full-list replacement for one kind never touches another — and adding
+    // so a full-list replacement for one kind never touches another - and adding
     // a kind means adding a row to AUXILIARY_ENTITIES, with no handler to forget.
     for (const Entity of AUXILIARY_ENTITIES) {
       const Store = this.auxiliaryBySlug.get(Entity.Kind)!;
@@ -1144,7 +1144,7 @@ export class ShowTrakControlClient {
       this.emit('revoked');
     });
 
-    // The whole list, every time it changes — so a device that connects
+    // The whole list, every time it changes - so a device that connects
     // mid-run sees work already in flight instead of only what starts later.
     socket.on('UpdateScriptExecutions', (executions: ScriptExecutionView[]) => {
       this.scriptExecutions = Array.isArray(executions) ? executions : [];

@@ -1,8 +1,8 @@
 // A stand-in for the ShowTrak Server's `/sdk` Socket.IO namespace.
 //
 // It is a *real* Socket.IO server on an ephemeral port, so tests exercise the
-// SDK's actual transport path — handshake auth, the `command` event's ack
-// callback, and server→client pushes — rather than a mocked-out socket.
+// SDK's actual transport path - handshake auth, the `command` event's ack
+// callback, and server→client pushes - rather than a mocked-out socket.
 //
 // It deliberately mirrors only the contract the SDK depends on (see the server's
 // src/Modules/Server/sdk-namespace.ts): API-key middleware, a `command` handler
@@ -134,7 +134,7 @@ export async function startFakeServer(options = {}) {
     connectionCount() {
       return sockets.size;
     },
-    /** Forcibly drop all sockets — used to test disconnect handling. */
+    /** Forcibly drop all sockets - used to test disconnect handling. */
     dropAll() {
       for (const socket of sockets) socket.disconnect(true);
     },
@@ -238,7 +238,7 @@ export async function startConnectedDevice(t, options) {
 }
 
 /**
- * Build a ClientView with sensible defaults — tests override only the fields
+ * Build a ClientView with sensible defaults - tests override only the fields
  * under test, keeping their intent legible.
  */
 export function makeClient(overrides = {}) {

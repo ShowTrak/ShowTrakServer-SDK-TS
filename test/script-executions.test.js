@@ -45,7 +45,7 @@ test('a push replaces the list and reports it on the event', async (t) => {
 
 test('the list is replaced wholesale, not merged', async (t) => {
   // The server owns the list and sends all of it every time. Merging would keep
-  // an execution alive after the server had dropped it — a script shown as
+  // an execution alive after the server had dropped it - a script shown as
   // running that finished minutes ago.
   const { server, client } = await startConnected(t);
 

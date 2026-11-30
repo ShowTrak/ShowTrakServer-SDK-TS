@@ -1,6 +1,6 @@
 // Scope rollup: group / tag / all-clients status. This drives the colour of a
 // single Companion button standing in for many machines, so the precedence has
-// to be exact — a scope is only "healthy" when every member is up, and one
+// to be exact - a scope is only "healthy" when every member is up, and one
 // offline member must not read as a fully-offline scope.
 
 import test from 'node:test';
@@ -228,7 +228,7 @@ test('a tag matching no clients reads OFFLINE', async (t) => {
 test('getAllStatus rolls up every entity type', async (t) => {
   const { server, client } = await startConnected(t);
 
-  // No clients at all — nothing to report on.
+  // No clients at all - nothing to report on.
   assert.equal(client.getAllStatus(), 'OFFLINE');
 
   await seed(server, client, [

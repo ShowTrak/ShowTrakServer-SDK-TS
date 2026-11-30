@@ -6,12 +6,12 @@
 // in src/client.ts), so these tests are really about the table being complete
 // and the generic wiring behaving per-kind: a full-list replacement for one kind
 // must never disturb another, and every kind has to reach getAllClients(), which
-// is what every aggregate — tag status, group status, summary counts — reads.
+// is what every aggregate - tag status, group status, summary counts - reads.
 //
 // The tag-scope tests carry the most weight. A tag records a monitoring target
 // by its PREFIXED id but a dummy or a terminal by a BARE uuid, while the pushed
 // ClientView always carries the prefixed form. Comparing only the pushed form
-// drops those entities from the tag with no error anywhere — the tag simply
+// drops those entities from the tag with no error anywhere - the tag simply
 // reports the status of everything else, which is how it went unnoticed for
 // dummy clients until FreeKiosk terminals ran into the same wall.
 
@@ -147,7 +147,7 @@ test('a tag naming a terminal by its bare uuid still covers it', async (t) => {
   ]);
   await tagged;
 
-  // An uncovered tag has no members, and an empty scope aggregates to OFFLINE —
+  // An uncovered tag has no members, and an empty scope aggregates to OFFLINE -
   // so ONLINE here is only reachable if the bare id actually matched.
   assert.equal(client.getTagStatus('kiosks'), 'ONLINE');
   assert.equal(client.getTagStatus('spares'), 'ONLINE', 'dummy clients had the same bug');
@@ -163,7 +163,7 @@ test('a tag naming a terminal by its bare uuid still covers it', async (t) => {
 
 test('a tag naming a monitor by its prefixed id still covers it', async (t) => {
   // Monitors are recorded prefixed, so they must keep matching on the pushed
-  // form — the fix for bare ids must not have moved the goalposts for these.
+  // form - the fix for bare ids must not have moved the goalposts for these.
   const { server, client } = await startConnected(t);
   await seedAll(server, client);
 
@@ -184,7 +184,7 @@ test('a tag naming a monitor by its prefixed id still covers it', async (t) => {
 
 test('a de-prefixed id cannot make a monitor match a scope it is not in', async (t) => {
   // `monitor:7` must never also answer to `7`. Monitor ids are small integers,
-  // so a loose de-prefix could collide with an unrelated scope entry — which is
+  // so a loose de-prefix could collide with an unrelated scope entry - which is
   // why only the kinds whose scope ids are genuinely bare get de-prefixed.
   const { server, client } = await startConnected(t);
   await seedAll(server, client);
