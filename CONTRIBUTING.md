@@ -56,6 +56,23 @@ Two drift guards are worth knowing about:
 - The `CommandName` union means a typo'd command name fails to **compile**, so
   `pretest` catches it before any test runs.
 
+## Continuous integration
+
+[`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs on every push and
+pull request:
+
+- the suite on Node 20, 22, 24 and 26;
+- a Prettier check (`npx prettier --check .`, fixed with `npm run format`);
+- [`scripts/verify-package.mjs`](./scripts/verify-package.mjs), which packs the
+  tarball npm would publish, checks that it holds the whole build and nothing
+  else, then installs it into an empty project and imports it from there. Run
+  it locally with `node scripts/verify-package.mjs` after a build.
+
+`npm test` itself needs Node 21 or newer, because the test runner only expands
+the glob in the test script from that version. The SDK still supports Node 20
+(`engines` in `package.json`), so on that version CI lets the shell find the
+test files instead.
+
 ## Releasing
 
 The SDK is distributed through npm as `@showtrak/server-sdk`. There is no

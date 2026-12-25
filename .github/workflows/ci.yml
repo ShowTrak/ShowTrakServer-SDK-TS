@@ -1,0 +1,101 @@
+name: CI
+
+# Builds, tests and checks the package on every push and pull request.
+# publish.yml calls this same file before it publishes, so a release can only
+# go out from a commit that passes everything here.
+
+on:
+  push:
+    # Dependabot's branches are tested by their pull request. Without this,
+    # every Dependabot commit would run the whole workflow twice. Listing
+    # branches also means a tag push starts no run of its own: a tag is checked
+    # by publish.yml, through workflow_call below.
+    branches-ignore:
+      - 'dependabot/**'
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A newer commit on the same branch or pull request replaces the run still in
+# progress. github.workflow is the name of the workflow that was triggered, so
+# the checks publish.yml asks for sit in a group of their own: an ordinary CI
+# run on the same ref cannot cancel them, and they cannot cancel it.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # 20 is the floor "engines" in package.json promises, 22 is what
+        # publish.yml releases with, 24 and 26 are the LTS lines after it.
+        node: [20, 22, 24, 26]
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Nothing is cached: the install takes about a second, and these checks
+      # also decide whether a release may go out.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci
+
+      # "npm test" first builds with the strict TypeScript compiler, which is
+      # the type check, then runs the suite against the built dist/.
+      - name: Build and test
+        if: matrix.node != 20
+        run: npm test
+
+      # The test script hands a quoted glob to Node's test runner, and the
+      # runner only expands globs from Node 21 on. On Node 20 the shell finds
+      # the same files instead, so the floor is still tested for real.
+      - name: Build and test (file list from the shell)
+        if: matrix.node == 20
+        run: |
+          npm run build
+          find test -name '*.test.js' -print0 | sort -z | xargs -0 node --test
+
+  package:
+    name: Format and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Node 24 bundles npm 11, the npm major publish.yml packs and publishes
+      # with.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Fix locally with "npm run format".
+      - name: Check formatting
+        run: npx prettier --check .
+
+      - name: Build
+        run: npm run build
+
+      # Packs the tarball npm would publish, checks its contents and entry
+      # points, then installs it into an empty project and uses it from there.
+      - name: Check the package as it would be published
+        run: node scripts/verify-package.mjs
