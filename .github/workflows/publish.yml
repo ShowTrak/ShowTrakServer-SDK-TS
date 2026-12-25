@@ -15,7 +15,16 @@ on:
   workflow_dispatch:
 
 jobs:
+  # The checks CI runs on every push (ci.yml), run here on the commit being
+  # released. The publish job waits for them, so a tag on a commit that fails
+  # any of them publishes nothing.
+  verify:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
   publish:
+    needs: verify
     runs-on: ubuntu-latest
     # Must match the environment configured on the npm trusted publisher on
     # npmjs.com. Removing this breaks OIDC auth: npm checks the environment

@@ -79,7 +79,8 @@ The SDK is distributed through npm as `@showtrak/server-sdk`. There is no
 vendoring or copy-deploy step - consumers install it like any other dependency.
 
 Releases are automated: pushing a `v*` tag triggers
-[`.github/workflows/publish.yml`](./.github/workflows/publish.yml), which tests,
+[`.github/workflows/publish.yml`](./.github/workflows/publish.yml), which runs
+the CI checks above on the tagged commit and, only if they all pass, tests,
 publishes to npm with build provenance, and then creates the matching GitHub
 release with notes generated from the commits since the previous tag.
 
