@@ -119,43 +119,60 @@ try {
       path.join(Consumer, 'package.json'),
       JSON.stringify({ name: 'consumer', private: true, type: 'module' })
     );
-    Run('npm', ['install', '--no-audit', '--no-fund', `../${Tarball}`], Consumer, 'inherit');
+    // Each step prints its own output; a failure is recorded and reported with
+    // the rest at the end.
+    const Attempt = (problem, command, args) => {
+      try {
+        Run(command, args, Consumer, 'inherit');
+        return true;
+      } catch {
+        Problems.push(`${problem} (output above)`);
+        return false;
+      }
+    };
 
-    // Plain JavaScript first: the "import" side of the exports map, and every
-    // runtime dependency, with nothing but the tarball installed.
-    fs.writeFileSync(
-      path.join(Consumer, 'usage.js'),
-      [
-        `import { ShowTrakControlClient } from '${Manifest.name}';`,
-        'const State = new ShowTrakControlClient().getState();',
-        "if (State !== 'disconnected') throw new Error(`unexpected state: ${State}`);",
-        '',
-      ].join('\n')
-    );
-    try {
-      Run(process.execPath, ['usage.js'], Consumer, 'inherit');
-    } catch {
-      Problems.push('the installed package could not be imported and used (output above)');
-    }
+    const Installed = Attempt('the package could not be installed into an empty project', 'npm', [
+      'install',
+      '--no-audit',
+      '--no-fund',
+      `../${Tarball}`,
+    ]);
 
-    // Then TypeScript: the "types" side. The compiler is this repo's, but it
-    // resolves the package from the consumer project like any other install.
-    // Library checking is left on, so a declaration file of ours that needs
-    // something a consumer would not have installed is an error here.
-    fs.writeFileSync(
-      path.join(Consumer, 'usage.ts'),
-      [
-        `import { ShowTrakControlClient, type ConnectionState } from '${Manifest.name}';`,
-        'export const State: ConnectionState = new ShowTrakControlClient().getState();',
-        '',
-      ].join('\n')
-    );
-    const Tsc = path.join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc');
-    const Options = ['--noEmit', '--strict', '--target', 'es2022', '--module', 'nodenext'];
-    try {
-      Run(process.execPath, [Tsc, ...Options, 'usage.ts'], Consumer, 'inherit');
-    } catch {
-      Problems.push('the installed package does not type-check for a consumer (output above)');
+    if (Installed) {
+      // Plain JavaScript first: the "import" side of the exports map, and
+      // every runtime dependency, with nothing but the tarball installed.
+      fs.writeFileSync(
+        path.join(Consumer, 'usage.js'),
+        [
+          `import { ShowTrakControlClient } from '${Manifest.name}';`,
+          'const State = new ShowTrakControlClient().getState();',
+          "if (State !== 'disconnected') throw new Error(`unexpected state: ${State}`);",
+          '',
+        ].join('\n')
+      );
+      Attempt('the installed package could not be imported and used', process.execPath, [
+        'usage.js',
+      ]);
+
+      // Then TypeScript: the "types" side. The compiler is this repo's, but it
+      // resolves the package from the consumer project like any other install.
+      // Library checking is left on, so a declaration file of ours that needs
+      // something a consumer would not have installed is an error here.
+      fs.writeFileSync(
+        path.join(Consumer, 'usage.ts'),
+        [
+          `import { ShowTrakControlClient, type ConnectionState } from '${Manifest.name}';`,
+          'export const State: ConnectionState = new ShowTrakControlClient().getState();',
+          '',
+        ].join('\n')
+      );
+      const Tsc = path.join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc');
+      const Options = ['--noEmit', '--strict', '--target', 'es2022', '--module', 'nodenext'];
+      Attempt('the installed package does not type-check for a consumer', process.execPath, [
+        Tsc,
+        ...Options,
+        'usage.ts',
+      ]);
     }
   }
 
