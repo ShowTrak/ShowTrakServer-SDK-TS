@@ -26,6 +26,9 @@ jobs:
   publish:
     needs: verify
     runs-on: ubuntu-latest
+    # It takes under a minute, so this only ever ends one that hangs. Without
+    # it GitHub lets a job run for six hours.
+    timeout-minutes: 15
     # Must match the environment configured on the npm trusted publisher on
     # npmjs.com. Removing this breaks OIDC auth: npm checks the environment
     # claim, and the token only carries one if the job declares it. Editors
